@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheap Basket – Smart Shopping. Better Savings.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4faf5;--surf:#fff;--ink:#12281b;--mut:#5a6f61;--line:#d5e5d9;--g:#1f8a4c;--gd:#0e3b24;--gl:#d8f3e2;--warn:#b4531a;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f16;--surf:#17301f;--ink:#e6f3ea;--mut:#9db8a6;--line:#264a33;--g:#4fcf86;--gd:#0a1a11;--gl:#1d4a2e;--warn:#f0a066;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1f16;--surf:#17301f;--ink:#e6f3ea;--mut:#9db8a6;--line:#264a33;--g:#4fcf86;--gd:#0a1a11;--gl:#1d4a2e;--warn:#f0a066;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif;line-height:1.1;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surf);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font:800 22px 'Bricolage Grotesque',Georgia,serif;color:var(--g);text-decoration:none}
+nav{display:flex;gap:16px;flex:1;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:500}nav a:hover{color:var(--g)}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--g);color:var(--gd);border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
+html:not([data-theme="dark"]) .btn{color:#fff}
+.ghost{background:transparent;border:1.5px solid var(--g);color:var(--g)!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:0 20px}
+.hero{padding:56px 0 36px;max-width:760px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}.hero p{color:var(--mut);font-size:1.1rem;margin:16px 0 22px}
+.search{display:flex;gap:8px;flex-wrap:wrap}.search input{flex:1;min-width:200px}
+input,select{background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tag{display:inline-block;background:var(--gl);color:var(--g);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+section{padding:40px 0;border-top:1px solid var(--line)}section>h2{font-size:1.9rem;margin-bottom:6px}.sub{color:var(--mut);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:99px;padding:6px 14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--gd);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:1.15rem}.meta{color:var(--mut);font-size:.9rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500}
+tr.best td{background:var(--gl);font-weight:600}
+.row{display:grid;grid-template-columns:2fr .7fr 1fr 2.2fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.sum div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px}.sum b{display:block;font:700 1.5rem 'Bricolage Grotesque',Georgia,serif}
+.ok{color:var(--g)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form{display:grid;gap:10px}.log{font-size:.9rem;margin:0;padding-left:18px}
+footer{padding:30px 20px;text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row>:first-child,.row>:nth-child(4){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}dialog{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:520px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:rgba(0,0,0,.55)}.pick{text-align:left;cursor:pointer;color:inherit;font:inherit}.pick:hover{border-color:var(--g)}.err{color:var(--bad);min-height:1.3em;margin:0}dialog a{color:var(--g)}.lnk{background:none;border:0;padding:0;color:var(--g);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="#home">🧺 cheapbasket</a>
+<nav><a href="#home" data-role="guest customer">Home</a><a href="#compare" data-role="guest customer">Compare prices</a><a href="#budget" data-role="customer">Budget basket</a><a href="#shop" data-role="shopkeeper">Shop dashboard</a><a href="#mission">Our mission</a></nav>
+<span id="who" class="meta"></span><button class="btn ghost" id="bIn">Sign in</button><button class="btn" id="bUp">Sign up</button><button class="btn ghost" id="bAcct" hidden>My account</button><button class="btn ghost" id="bOut" hidden>Sign out</button><button class="btn ghost" id="theme" aria-label="Switch light or dark mode">Light / dark</button></div></header><dialog id="dlg"><div id="dlgBody"></div><button class="btn ghost" id="dClose" style="margin-top:14px">Close</button></dialog>
+<main>
+<div class="hero" id="home" data-role="guest customer"><span class="tag">Prototype · sample data</span>
+<h1 style="margin-top:12px">Find the cheapest groceries. Make every rupee count.</h1>
+<p>Compare grocery prices from local shops, build an affordable basket and see the best deals within your budget.</p>
+<form class="search" id="heroSearch"><input id="q" type="search" placeholder="Search rice, milk, oil, shop name…" aria-label="Search products"><button class="btn">Compare prices</button></form><p class="meta" data-role="guest" style="margin-top:14px">Sign up free as a customer to build a budget basket, or as a shopkeeper to publish your prices.</p></div>
+
+<section id="compare" data-role="guest customer"><h2>Compare prices across local shops</h2>
+<p class="sub">Same product, same pack size, side by side. The cheapest in-stock shop is highlighted. All shops and prices here are sample data.</p>
+<div class="search"><div class="chips" id="chips" role="group" aria-label="Categories"></div>
+<select id="sort" aria-label="Sort"><option value="low">Lowest price first</option><option value="high">Highest price first</option><option value="stock">Most shops in stock</option></select></div>
+<div class="card" style="margin-bottom:16px"><h3>Live price updates</h3><ul class="log" id="cfeed"></ul></div><div class="grid" id="grid" aria-live="polite"></div></section>
+
+<section id="budget" data-role="customer"><h2>Smart budget basket</h2>
+<p class="sub">Pick products, set a maximum for each and a total budget. The calculator chooses the cheapest in-stock shop within each maximum.</p>
+<div class="search" style="margin-bottom:14px"><label>Total budget (₹) <input id="total" type="number" min="1" value="1000" style="width:130px"></label><button class="btn ghost" id="addRow">Add product</button></div>
+<div class="chips" id="newChips" aria-label="Products added by shops"></div><div id="rows"></div><div class="sum" id="sum"></div><div class="wrap"><table id="basket"></table></div></section>
+
+<section id="shop" data-role="shopkeeper"><h2 id="shopTitle">Your shop</h2>
+<p class="sub">In the real app a shop’s Google Sheet syncs to the database. This demo shows the checking step only: a bad price is rejected and customers keep the last good price.</p>
+<div class="two"><div class="card form"><span class="tag">Google Sheets connection: configuration required</span>
+<p class="meta" id="shopFixed"></p><label>Product <select id="sProd"></select></label><div id="newF" hidden class="form"><label>New product name <input id="nName"></label><label>Pack size <input id="nSize" placeholder="e.g. 1 kg"></label><label>Category <select id="nCat"></select></label></div>
+<label>New price (₹) <input id="sPrice" placeholder="e.g. 240"></label><label>Stock <input id="sStock" placeholder="e.g. 12"></label>
+<button class="btn" id="sGo">Sync this row</button></div>
+<div class="card"><h3>Sync history</h3><ul class="log" id="log"><li class="meta">No syncs yet in this session.</li></ul></div></div><div class="two" style="margin-top:20px"><div class="card"><h3>Your listings</h3><div class="wrap"><table id="mine"></table></div></div><div class="card"><h3>Market updates</h3><ul class="log" id="feed"></ul></div></div></section>
+
+<section id="mission"><h2>Our mission: SDG 1, No Poverty</h2>
+<p class="sub" style="max-width:640px">Shops price the same item differently. Cheap Basket shows those differences so a limited budget covers more essentials. Customers use it free; local shops pay a small subscription to publish prices.</p></section>
+</main>
+<footer>Cheap Basket · Smart Shopping. Better Savings. · Prototype with sample data only. Sign in and sign up here are a browser-only demo. Real accounts, secure roles, Google login, payments, orders and live Google Sheets sync need a backend (Supabase, Google OAuth, Razorpay).</footer>
+<script>
+const shops=[{id:0,n:"Sample Shop A – Anna Stores",a:"Gandhipuram"},{id:1,n:"Sample Shop B – Fresh Mart",a:"RS Puram"},{id:2,n:"Sample Shop C – Ram Kirana",a:"Peelamedu"}];
+const mk=(id,n,c,s,e,p,st,h)=>({id,n,c,s,e,o:p.map((x,i)=>({p:x,st:st[i],h:h[i]}))});
+const items=[mk(0,"Rice","Rice & grains","5 kg","🍚",[280,260,295],[40,12,25],[2,5,26]),mk(1,"Sugar","Sugar & salt","1 kg","🧂",[48,45,50],[30,0,18],[3,8,1]),
+mk(2,"Cooking oil","Oil","1 L","🛢️",[165,172,158],[22,15,9],[4,2,30]),mk(3,"Milk","Dairy","1 L","🥛",[58,56,60],[50,40,0],[1,1,6]),
+mk(4,"Wheat flour","Flour","5 kg","🌾",[210,198,205],[16,20,11],[6,3,9]),mk(5,"Toor dal","Pulses","1 kg","🫘",[162,155,170],[18,14,20],[5,12,4]),
+mk(6,"Eggs","Dairy","12 pcs","🥚",[84,80,88],[25,30,10],[2,2,2]),mk(7,"Tomato","Vegetables","1 kg","🍅",[32,28,35],[15,20,0],[1,1,7]),
+mk(8,"Detergent","Household","1 kg","🧼",[120,118,126],[12,9,14],[10,4,20])];
+const cats=["All",...new Set(items.map(i=>i.c))];let cat="All";
+const $=s=>document.querySelector(s),rel=h=>{const m=Math.round(h*60);return m<1?"just now":m<60?m+" min ago":h<24?Math.floor(h)+" h ago":Math.floor(h/24)+" d ago"},clk=h=>new Date(Date.now()-h*36e5).toLocaleString("en-IN",h<24?{hour:"numeric",minute:"2-digit"}:{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}),agoT=h=>rel(h)+" · "+clk(h),ago=h=>`<span class="ago" data-ts="${Math.round(Date.now()-h*36e5)}">${agoT(h)}</span>`;
+const inst=i=>i.o.map((o,k)=>({...o,k})).filter(o=>o.st>0);
+const best=i=>inst(i).sort((a,b)=>a.p-b.p)[0],worst=i=>inst(i).sort((a,b)=>b.p-a.p)[0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderChips(){$("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function renderGrid(){const q=$("#q").value.trim().toLowerCase(),so=$("#sort").value;
+let l=items.filter(i=>i.o.some(Boolean)&&(cat=="All"||i.c==cat)&&(!q||(i.n+" "+i.c+" "+i.s+" "+shops.map(s=>s.n).join(" ")).toLowerCase().includes(q)));
+const k=i=>best(i)?best(i).p:1e9;l.sort((a,b)=>so=="low"?k(a)-k(b):so=="high"?(best(b)?best(b).p:0)-(best(a)?best(a).p:0):inst(b).length-inst(a).length);
+$("#grid").innerHTML=l.length?l.map(i=>{const b=best(i),w=worst(i);return `<div class="card"><h3>${i.e} ${i.n} <span class="meta">${i.s}</span></h3>
+<p class="meta">${b?`Cheapest ₹${b.p} at ${esc(shops[b.k].n.split(" – ")[1])}${w&&w.p>b.p?` · saves ₹${w.p-b.p} vs highest`:""}`:"Out of stock everywhere"}</p>
+<div class="wrap"><table><tr><th>Shop</th><th>Price</th><th>Stock</th><th>Updated</th></tr>${i.o.map((o,k)=>!o?"":`<tr class="${b&&b.k==k?"best":""}"><td>${esc(shops[k].n.split(" – ")[1])} <span class="meta">${shops[k].a}</span></td><td>₹${o.p}</td><td class="${o.st?"":"bad"}">${o.st?o.st+" left":"Out of stock"}</td><td>${ago(o.h)}</td></tr>`).join("")}</table></div></div>`}).join(""):`<p class="meta">No products match. Try another word or choose All.</p>`}
+let rows=[{i:0,q:1,m:300},{i:1,q:2,m:100},{i:2,q:1,m:180},{i:3,q:2,m:130}];
+function renderRows(){const ok=items.filter(i=>i.o.some(Boolean));rows.forEach(r=>{if(!ok.some(i=>i.id==r.i))r.i=ok[0].id});$("#rows").innerHTML=rows.map((r,x)=>`<div class="row"><select data-x="${x}" data-f="i" aria-label="Product">${items.filter(i=>i.o.some(Boolean)).map(i=>`<option value="${i.id}" ${i.id==r.i?"selected":""}>${i.n} ${i.s}</option>`).join("")}</select>
+<input type="number" min="1" value="${r.q}" data-x="${x}" data-f="q" aria-label="Quantity"><input type="number" min="1" value="${r.m}" data-x="${x}" data-f="m" aria-label="Maximum ₹">
+<span class="meta">Max ₹ for this product, quantity on the left</span><button class="btn ghost" data-del="${x}" aria-label="Remove row">✕</button></div>`).join("");$("#newChips").innerHTML=items.filter(i=>i.id>8&&i.o.some(Boolean)).map(i=>`<button class="chip" data-add="${i.id}">+ ${esc(i.n)} ${esc(i.s)} (new from shops)</button>`).join("");calc()}
+function calc(){let tot=0,sav=0,out="",N=+$("#total").value||0;
+rows.forEach(r=>{const it=items[r.i],q=Math.max(1,+r.q||1),m=+r.m||0,av=inst(it),ok=av.filter(o=>o.p*q<=m).sort((a,b)=>a.p-b.p)[0],cheap=best(it);
+if(ok){const hi=worst(it);tot+=ok.p*q;sav+=(hi.p-ok.p)*q;out+=`<tr><td>${it.n} ${it.s} × ${q}</td><td>${shopCell(ok.k)}</td><td>₹${ok.p*q}</td><td class="ok">Within ₹${m}</td><td>${alts(it,q,m)}</td></tr>`}
+else if(cheap){out+=`<tr><td>${it.n} ${it.s} × ${q}</td><td>${shopCell(cheap.k)}</td><td>₹${cheap.p*q}</td><td class="warn">Over your ₹${m} max, not added</td><td>${alts(it,q,m)}</td></tr>`}
+else out+=`<tr><td>${it.n} ${it.s}</td><td>–</td><td>–</td><td class="bad">Out of stock</td><td>–</td></tr>`});
+const left=N-tot;$("#sum").innerHTML=`<div>Basket total<b>₹${tot}</b></div><div>Remaining budget<b class="${left<0?"bad":"ok"}">₹${left}</b></div><div>Saved vs priciest shop<b>₹${sav}</b></div><div>${left<0?'<span class="bad">Over budget. Lower a quantity or maximum.</span>':'<span class="ok">Within your total budget.</span>'}</div>`;
+$("#basket").innerHTML=`<tr><th>Item</th><th>Shop and location</th><th>Cost</th><th>Status</th><th>All shops for this item</th></tr>`+out}
+$("#chips").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderChips();renderGrid()}};
+$("#q").oninput=renderGrid;$("#sort").onchange=renderGrid;
+$("#heroSearch").onsubmit=e=>{e.preventDefault();renderGrid();location.hash="compare"};
+$("#rows").onchange=$("#rows").oninput=e=>{const t=e.target,x=t.dataset.x;if(x!==undefined){rows[x][t.dataset.f]=+t.value;calc()}};
+$("#rows").onclick=e=>{const d=e.target.dataset.del;if(d!==undefined&&rows.length>1){rows.splice(d,1);renderRows()}};
+$("#addRow").onclick=()=>{rows.push({i:4,q:1,m:250});renderRows()};$("#total").oninput=calc;
+
+const log=[];$("#sGo").onclick=()=>{const s=+$("#sShop").value,i=items[+$("#sProd").value],pv=$("#sPrice").value.trim(),sv=$("#sStock").value.trim(),o=i.o[s],t=new Date().toLocaleTimeString();
+let err=[];if(!/^\d+(\.\d{1,2})?$/.test(pv)||+pv<=0)err.push(`Price “${pv||"empty"}” is not a number above 0. Enter digits only, like 240.`);
+if(!/^\d+$/.test(sv))err.push(`Stock “${sv||"empty"}” must be a whole number, like 12.`);
+if(err.length)log.unshift(`<span class="bad">${t} · ${esc(shops[s].n.split(" – ")[1])} · ${i.n}: rejected. ${esc(err.join(" "))} Customers still see ₹${o.p}.</span>`);
+else{o.p=+pv;o.st=+sv;o.h=0;log.unshift(`<span class="ok">${t} · ${esc(shops[s].n.split(" – ")[1])} · ${i.n}: synced at ₹${pv}, stock ${sv}.</span>`);renderGrid();calc()}
+$("#log").innerHTML=log.slice(0,6).map(x=>`<li>${x}</li>`).join("")};
+$("#theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem("cb-theme",r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("cb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+/* ---- demo accounts: stored in this browser only ---- */
+const mem={};const store=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=k=>{try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return mem[k]||null};
+async function hashPw(e,p){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(e+"|"+p));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const users=()=>load("cb-users")||{},me=()=>{const s=load("cb-session");return s&&users()[s]?{email:s,...users()[s]}:null};
+const LBL={customer:"Customer mode",shopkeeper:"Shopkeeper mode"};
+function applyRole(){const u=me(),r=u?u.role:"guest";
+document.querySelectorAll("[data-role]").forEach(el=>el.hidden=!el.dataset.role.split(" ").includes(r));
+$("#who").textContent=u?`${u.name} · ${LBL[r]}`:"";$("#bIn").hidden=$("#bUp").hidden=!!u;$("#bOut").hidden=$("#bAcct").hidden=!u;refresh()}
+let mode="in",role=null;
+function dlgRender(){const d=$("#dlgBody");
+if(mode=="up"&&!role){d.innerHTML=`<h2>Create your account</h2><p class="meta">Who are you?</p><div class="two"><button class="card pick" data-r="customer"><h3>🛒 Customer</h3><p class="meta">Free. Compare prices and build a budget basket.</p></button><button class="card pick" data-r="shopkeeper"><h3>🏪 Shopkeeper</h3><p class="meta">Publish your shop’s prices. Paid plan comes later.</p></button></div><p class="meta">Already have an account? <a href="#" data-m="in">Sign in</a></p>`;return}
+const up=mode=="up";d.innerHTML=`<h2>${up?"Sign up as a "+role:"Sign in"}</h2><form class="form" id="af" novalidate>${up?`<label>Your name <input name="name" autocomplete="name"></label>`:""}${up&&role=="shopkeeper"?`<label>Shop name <input name="shop"></label><label>City <input name="city" autocomplete="address-level2"></label><label>Area or locality <input name="area"></label><label>Shop address <input name="addr" autocomplete="street-address"></label>`:""}<label>Email <input name="email" type="email" autocomplete="email"></label><label>Password <input name="pw" type="password" autocomplete="${up?"new-password":"current-password"}"></label><label class="meta"><input type="checkbox" id="showpw"> Show password</label><p class="err" id="err" role="alert"></p><button class="btn">${up?"Create account":"Sign in"}</button></form><p class="meta">${up?`<a href="#" data-r="">Change role</a> · Already registered? <a href="#" data-m="in">Sign in</a>`:`New here? <a href="#" data-m="up">Sign up</a>`}</p>`}
+function openDlg(m){mode=m;role=null;dlgRender();$("#dlg").showModal()}
+$("#bIn").onclick=()=>openDlg("in");$("#bUp").onclick=()=>openDlg("up");$("#dClose").onclick=()=>$("#dlg").close();
+$("#bOut").onclick=()=>{store("cb-session","");applyRole();location.hash="home"};
+$("#dlgBody").onclick=e=>{const a=e.target.closest("[data-r],[data-m]");if(a){e.preventDefault();if(a.dataset.m){mode=a.dataset.m;role=null}else role=a.dataset.r||null;dlgRender()}};
+$("#dlgBody").onchange=e=>{if(e.target.id=="showpw")$("#af").pw.type=e.target.checked?"text":"password"};
+$("#dlgBody").onsubmit=async e=>{e.preventDefault();if(e.target.id!="af")return;const f=e.target,v=n=>f[n]?f[n].value.trim():"",em=v("email").toLowerCase(),pw=f.pw.value,er=$("#err"),U=users();
+if(mode=="up"&&!v("name"))return er.textContent="Enter your name.";if(mode=="up"&&role=="shopkeeper"&&!v("shop"))return er.textContent="Enter your shop name.";if(mode=="up"&&role=="shopkeeper"&&(!v("city")||!v("area")||!v("addr")))return er.textContent="Enter your shop’s city, area and address.";
+if(!/^\S+@\S+\.\S+$/.test(em))return er.textContent="Enter a valid email, like name@gmail.com.";if(pw.length<6)return er.textContent="Password needs at least 6 characters.";
+const h=await hashPw(em,pw);
+if(mode=="up"){if(U[em])return er.textContent=`This email is already registered as a ${U[em].role}. Sign in instead.`;U[em]={name:v("name"),role,shop:v("shop"),city:v("city"),area:v("area"),addr:v("addr"),h};store("cb-users",U);syncShops()}
+else if(!U[em]||U[em].h!==h)return er.textContent="Email or password is wrong. Check both and try again.";
+store("cb-session",em);$("#dlg").close();applyRole();location.hash=U[em].role=="customer"?"compare":"shop"};
+/* ---- registered shops, own listings and market feed ---- */
+const OF="cb-offers",NI="cb-newitems",sn=k=>shops[k].n.split(" – ")[1];
+function syncShops(){const U=users();
+(load(NI)||[]).forEach(n=>{if(!items.some(i=>i.id==n.id))items.push({...n,o:shops.map(()=>null)})});
+Object.entries(U).forEach(([em,u])=>{if(u.role!="shopkeeper"||shops.some(s=>s.email==em))return;shops.push({id:shops.length,n:"Registered – "+u.shop.replace(/ – /g,"-"),a:u.city?u.area+", "+u.city:"Location not set",ad:u.addr||"",email:em});items.forEach(i=>i.o.push(null))});
+(load(OF)||[]).forEach(r=>{const k=shops.findIndex(s=>s.email==r.e),it=items.find(i=>i.id==r.i);if(k>=0&&it)it.o[k]=live(r.p,r.st,r.ts)})}
+function refresh(){renderGrid();renderRows();renderShop();renderCFeed()}
+function renderShop(){const u=me();if(!u||u.role!="shopkeeper")return;const k=shops.findIndex(s=>s.email==u.email),sel=$("#sProd"),cur=sel.value;
+$("#shopTitle").textContent=u.shop;$("#shopFixed").innerHTML=`Publishing as <b>${esc(u.shop)}</b> (${esc(shops[k].a)}). You can only change your own shop’s prices.`;
+sel.innerHTML=items.map(i=>`<option value="${i.id}">${esc(i.n)} ${esc(i.s)}</option>`).join("")+`<option value="new">+ Add a new product</option>`;if(cur)sel.value=cur;
+if(!$("#nCat").options.length)$("#nCat").innerHTML=cats.slice(1).map(c=>`<option>${esc(c)}</option>`).join("");$("#newF").hidden=sel.value!="new";
+const mine=items.filter(i=>i.o[k]).map(i=>{const o=i.o[k],ot=i.o.filter((x,j)=>x&&j!=k&&x.st>0).map(x=>x.p),lo=ot.length?Math.min(...ot):null;return `<tr><td>${esc(i.n)} ${esc(i.s)}</td><td class="${lo!==null&&o.p>lo?"warn":"ok"}">₹${o.p}</td><td>${o.st}</td><td>${lo!==null?"₹"+lo:"–"}</td><td>${ago(o.h)}</td><td><button class="btn ghost" data-d="${i.id}">${pend==i.id?"Confirm delete":"Delete"}</button></td></tr>`}).join("");
+$("#mine").innerHTML=`<tr><th>Product</th><th>Your price</th><th>Stock</th><th>Lowest elsewhere</th><th>Updated</th><th></th></tr>`+(mine||`<tr><td colspan="6" class="meta">No products yet. Add your first product above.</td></tr>`);
+const f=[];items.forEach(i=>i.o.forEach((o,j)=>{if(o)f.push({i,o,j})}));f.sort((a,b)=>a.o.h-b.o.h);
+$("#feed").innerHTML=f.slice(0,12).map(x=>`<li class="${x.j==k?"ok":""}">${x.j==k?"<b>You</b>":esc(sn(x.j))+(shops[x.j].email?"":" (sample)")} · ${esc(x.i.n)} ${esc(x.i.s)} · ₹${x.o.p} · ${x.o.st?x.o.st+" in stock":"out of stock"} · ${ago(x.o.h)}</li>`).join("")}
+$("#sProd").onchange=()=>{$("#newF").hidden=$("#sProd").value!="new"};
+$("#sGo").onclick=()=>{const u=me();if(!u||u.role!="shopkeeper")return;const k=shops.findIndex(s=>s.email==u.email),pv=$("#sPrice").value.trim(),sk=$("#sStock").value.trim(),t=new Date().toLocaleTimeString(),err=[];let it;
+if($("#sProd").value=="new"){const n=$("#nName").value.trim(),z=$("#nSize").value.trim();if(!n||!z)err.push("Enter the new product’s name and pack size.");else if(items.some(i=>i.n.toLowerCase()==n.toLowerCase()&&i.s.toLowerCase()==z.toLowerCase()))err.push(`${n} ${z} already exists. Choose it from the list.`);else it={id:items.length,n,s:z,c:$("#nCat").value,e:"🛒",o:shops.map(()=>null)}}else it=items[+$("#sProd").value];
+if(!/^\d+(\.\d{1,2})?$/.test(pv)||+pv<=0)err.push(`Price “${pv||"empty"}” is not a number above 0. Enter digits only, like 240.`);
+if(!/^\d+$/.test(sk))err.push(`Stock “${sk||"empty"}” must be a whole number, like 12.`);
+const nm=it?it.n:"New product";
+if(err.length)log.unshift(`<span class="bad">${t} · ${esc(nm)}: rejected. ${esc(err.join(" "))} ${it&&it.o[k]?"Customers still see ₹"+it.o[k].p+".":"Nothing was published."}</span>`);
+else{if(!items.includes(it)){items.push(it);store(NI,[...(load(NI)||[]),{id:it.id,n:it.n,s:it.s,c:it.c,e:it.e}])}
+it.o[k]=live(+pv,+sk,Date.now());const L=(load(OF)||[]).filter(r=>!(r.e==u.email&&r.i==it.id));L.push({e:u.email,i:it.id,p:+pv,st:+sk,ts:Date.now()});store(OF,L);
+log.unshift(`<span class="ok">${t} · ${esc(nm)}: published at ₹${pv}, stock ${sk}.</span>`);$("#sPrice").value=$("#sStock").value=$("#nName").value=$("#nSize").value="";refresh()}
+$("#log").innerHTML=log.slice(0,6).map(x=>`<li>${x}</li>`).join("")};
+let pend=null;
+function shopCell(k){return `<button class="lnk" data-shop="${k}"><b>${esc(sn(k))}</b></button><br><span class="meta">${esc(shops[k].a)}${shops[k].ad?" · "+esc(shops[k].ad):""}</span>`}
+function renderCFeed(){const f=[];items.forEach(i=>i.o.forEach((o,j)=>{if(o)f.push({i,o,j})}));f.sort((a,b)=>a.o.h-b.o.h);
+$("#cfeed").innerHTML=f.slice(0,6).map(x=>`<li>${esc(sn(x.j))}${shops[x.j].email?"":" (sample)"} · ${esc(shops[x.j].a)} · ${esc(x.i.n)} ${esc(x.i.s)} · ₹${x.o.p} · ${x.o.st?"in stock":"out of stock"} · ${ago(x.o.h)}</li>`).join("")}
+$("#mine").onclick=e=>{const b=e.target.closest("[data-d]"),u=me();if(!b||!u||u.role!="shopkeeper")return;const id=+b.dataset.d;
+if(pend!=id){pend=id;renderShop();return}
+pend=null;const k=shops.findIndex(s=>s.email==u.email),it=items.find(i=>i.id==id);if(!it||!it.o[k])return;it.o[k]=null;
+store(OF,(load(OF)||[]).filter(r=>!(r.e==u.email&&r.i==id)));
+log.unshift(`<span class="warn">${new Date().toLocaleTimeString()} · ${esc(it.n)} ${esc(it.s)}: deleted from your shop. Customers no longer see it.</span>`);
+$("#log").innerHTML=log.slice(0,6).map(x=>`<li>${x}</li>`).join("");refresh()};
+function openAcct(){const u=me();if(!u)return;const s=u.role=="shopkeeper",fv=(n,l,x,ac)=>`<label>${l} <input name="${n}" value="${esc(x||"")}" ${ac?`autocomplete="${ac}"`:""}></label>`;
+$("#dlgBody").innerHTML=`<h2>My account</h2><p class="meta">${LBL[u.role]} · ${esc(u.email)} (email can’t be changed in this demo)</p><form class="form" id="acf" novalidate>${fv("name","Your name",u.name,"name")}${s?fv("shop","Shop name",u.shop)+fv("city","City",u.city)+fv("area","Area or locality",u.area)+fv("addr","Shop address",u.addr):fv("city","Preferred city",u.city)+fv("area","Preferred area",u.area)}<label>New password (leave empty to keep the current one) <input name="npw" type="password" autocomplete="new-password"></label><label>Current password (needed only to set a new one) <input name="cpw" type="password" autocomplete="current-password"></label><p class="err" id="err" role="alert"></p><button class="btn">Save changes</button></form>`;$("#dlg").showModal()}
+$("#bAcct").onclick=openAcct;
+$("#dlgBody").addEventListener("submit",async e=>{if(e.target.id!="acf")return;e.preventDefault();const f=e.target,v=n=>f[n]?f[n].value.trim():"",er=$("#err"),u=me(),U=users(),s=u.role=="shopkeeper",a=U[u.email];
+if(!v("name"))return er.textContent="Enter your name.";
+if(s&&(!v("shop")||!v("city")||!v("area")||!v("addr")))return er.textContent="Shop name, city, area and address can’t be empty.";
+if(f.npw.value){if(f.npw.value.length<6)return er.textContent="New password needs at least 6 characters.";if(await hashPw(u.email,f.cpw.value)!==a.h)return er.textContent="Current password is wrong. Enter it to set a new password.";a.h=await hashPw(u.email,f.npw.value)}
+a.name=v("name");a.city=v("city");a.area=v("area");if(s){a.shop=v("shop");a.addr=v("addr")}
+store("cb-users",U);
+if(s){const k=shops.findIndex(x=>x.email==u.email);if(k>=0){shops[k].n="Registered – "+a.shop.replace(/ – /g,"-");shops[k].a=a.area+", "+a.city;shops[k].ad=a.addr}}
+$("#dlg").close();applyRole()});
+addEventListener("storage",e=>{if(!["cb-offers","cb-newitems","cb-users"].includes(e.key))return;items.forEach(i=>i.o.forEach((o,j)=>{if(shops[j].email)i.o[j]=null}));syncShops();refresh()});
+function alts(it,q,m){return inst(it).sort((a,b)=>a.p-b.p).map(o=>`<span class="${o.p*q<=m?"ok":"meta"}"><button class="lnk" data-shop="${o.k}">${esc(sn(o.k))}</button>${shops[o.k].email?"":" (sample)"} ₹${o.p*q}${o.p*q<=m?"":" over max"}</span>`).join("<br>")||"–"}
+$("#newChips").onclick=e=>{const id=e.target.dataset.add;if(id!==undefined){const b=best(items[+id]);rows.push({i:+id,q:1,m:Math.ceil((b?b.p:100)*1.2)});renderRows()}};
+function showShop(k){const s=shops[k],n=items.filter(i=>i.o[k]),st=n.filter(i=>i.o[k].st>0).length,h=n.length?Math.min(...n.map(i=>i.o[k].h)):null;
+$("#dlgBody").innerHTML=`<h2>${esc(sn(k))}</h2><p class="meta">${s.email?"Registered shop":"Sample shop (demo data)"}</p><table><tr><th>Area</th><td>${esc(s.a)}</td></tr><tr><th>Address</th><td style="white-space:normal">${s.ad?esc(s.ad):"Not given"}</td></tr><tr><th>Products listed</th><td>${n.length} (${st} in stock)</td></tr><tr><th>Last price update</th><td>${h===null?"–":ago(h)}</td></tr></table><h3 style="margin-top:14px">Items at this shop</h3><div class="wrap"><table>${n.map(i=>`<tr><td>${esc(i.n)} ${esc(i.s)}</td><td>₹${i.o[k].p}</td><td>${i.o[k].st?i.o[k].st+" left":"Out of stock"}</td></tr>`).join("")}</table></div>`;$("#dlg").showModal()}
+$("#basket").onclick=e=>{const b=e.target.closest("[data-shop]");if(b)showShop(+b.dataset.shop)};
+const live=(p,st,ts)=>({p,st,ts,get h(){return(Date.now()-this.ts)/36e5}});
+items.forEach(i=>i.o.forEach((o,k)=>{if(o&&o.ts===undefined)i.o[k]=live(o.p,o.st,Date.now()-o.h*36e5)}));
+setInterval(()=>document.querySelectorAll(".ago").forEach(s=>s.textContent=agoT((Date.now()-s.dataset.ts)/36e5)),20000);
+syncShops();applyRole();renderChips();renderGrid();renderRows();
+</script></body></html>
